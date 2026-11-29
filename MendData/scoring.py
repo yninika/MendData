@@ -113,61 +113,56 @@ class QualityScorer:
             return {
                 "completeness": 0.0,
                 "uniqueness": 0.0,
-                "validity": 100.0
+                "validity": 0.0,
             }
 
         completeness = (
             1 - data.isna().sum().sum() / data.size
         ) * 100
-
         duplicate_count = data.duplicated().sum()
-
         uniqueness = (
             1 - duplicate_count / len(data)
         ) * 100
 
         numeric_data = data.select_dtypes(
-            include="number",
-            exclude=["bool", "boolean"]
+            include="number", exclude=["bool", "boolean"]
         )
-
         valid_count = 0
         total_count = 0
 
         for column in numeric_data.columns:
-            values = numeric_data[column].dropna()
-
+            values = numeric_data[column].dropna().astype(float)
             if values.empty:
                 continue
 
-            q1 = values.quantile(0.25)
-            q3 = values.quantile(0.75)
+            total_count += len(values)
+            finite_values = values[np.isfinite(values)]
+            if finite_values.empty:
+                continue
+
+            q1 = finite_values.quantile(0.25)
+            q3 = finite_values.quantile(0.75)
             iqr = q3 - q1
 
-            total_count += len(values)
-
             if iqr == 0:
-                valid_count += len(values)
+                valid_count += len(finite_values)
                 continue
 
             lower = q1 - 1.5 * iqr
             upper = q3 + 1.5 * iqr
-
             valid_count += (
-                (values >= lower) & (values <= upper)
+                (finite_values >= lower) & (finite_values <= upper)
             ).sum()
 
         if total_count == 0:
             validity = 100.0
         else:
-            validity = (
-                valid_count / total_count
-            ) * 100
+            validity = (valid_count / total_count) * 100
 
         return {
             "completeness": round(float(completeness), 2),
             "uniqueness": round(float(uniqueness), 2),
-            "validity": round(float(validity), 2)
+            "validity": round(float(validity), 2),
         }
 
     def score(self, data):
@@ -197,7 +192,7 @@ class QualityScorer:
 
         return round(float(total), 1)
 
-    def compare(self, before, after):
+   def compare(self, before, after):
         """Compare dataset quality before and after cleaning.
 
         Args:
@@ -212,12 +207,12 @@ class QualityScorer:
         """
         before_score = self.score(before)
         after_score = self.score(after)
-
         return {
             "before": before_score,
             "after": after_score,
-            "change": round(after_score - before_score, 1)
+            "change": round(after_score - before_score, 1) + 0.0,
         }
+
 
     def __repr__(self):
         """Return a readable representation of the scorer.
