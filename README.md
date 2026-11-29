@@ -130,3 +130,4 @@ pytest
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
+
