@@ -510,3 +510,4 @@ def test_a_fixer_given_to_fix_overrides_the_default():
     session = make_session(make_session_df(), SESSION_ISSUES[1])
     result = session.fix(SESSION_ISSUES[1], ImputeFixer("mean"))
     assert result["age"].iloc[1] == pytest.approx(26.0)  # mean of 20, 30, 40, 20, 20
+
