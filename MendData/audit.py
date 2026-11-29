@@ -1,28 +1,68 @@
 """Audit logging module for MendData."""
 
+from datetime import datetime
+from numbers import Integral
 from pathlib import Path
 
 
 class AuditLog:
-    """Record and export dataset cleaning activities."""
+    """Record and export dataset cleaning activities.
+
+    Args:
+        None
+
+    Returns:
+        None
+
+    Raises:
+        None
+    """
 
     def __init__(self):
-        """Create an empty audit log."""
+        """Create an empty audit log.
+
+        Args:
+            None
+
+        Returns:
+            None
+
+        Raises:
+            None
+        """
         self._entries = []
 
     @property
     def entries(self):
-        """Return a copy of the audit records."""
+        """Return a copy of the audit records.
+
+        Args:
+            None
+
+        Returns:
+            list: Copies of all recorded audit entries.
+
+        Raises:
+            None
+        """
         return [entry.copy() for entry in self._entries]
 
     def record(self, step, reason, affected=0):
-        """
-        Record a cleaning activity.
+        """Record a dataset cleaning activity.
 
         Args:
-            step: Description of the cleaning step.
-            reason: Reason for performing the step.
-            affected: Number of affected rows or cells.
+            step (str): Description of the cleaning step.
+            reason (str): Reason for performing the step.
+            affected (int): Number of affected rows or cells.
+
+        Returns:
+            None
+
+        Raises:
+            TypeError: If step or reason is not a string, or affected
+                is not an integer.
+            ValueError: If step or reason is empty, or affected is
+                negative.
         """
         if not isinstance(step, str):
             raise TypeError("Step must be a string.")
@@ -30,27 +70,43 @@ class AuditLog:
         if not isinstance(reason, str):
             raise TypeError("Reason must be a string.")
 
-        if isinstance(affected, bool) or not isinstance(affected, int):
+        if not step.strip():
+            raise ValueError("Step cannot be empty.")
+
+        if not reason.strip():
+            raise ValueError("Reason cannot be empty.")
+
+        if isinstance(affected, bool) or not isinstance(affected, Integral):
             raise TypeError("Affected must be an integer.")
+
+        affected = int(affected)
 
         if affected < 0:
             raise ValueError("Affected cannot be negative.")
 
+        timestamp = datetime.now().astimezone().isoformat(
+            timespec="seconds"
+        )
+
         self._entries.append({
-            "step": step,
-            "reason": reason,
+            "timestamp": timestamp,
+            "step": step.strip(),
+            "reason": reason.strip(),
             "affected": affected
         })
 
     def export(self, path=None):
-        """
-        Export the audit history as readable text.
+        """Export the audit history as readable text.
 
         Args:
-            path: Optional file path where the report will be saved.
+            path (str or Path, optional): File path where the report
+                will be saved.
 
         Returns:
-            The audit history as a string.
+            str: The audit history as readable text.
+
+        Raises:
+            OSError: If the report cannot be written to the given path.
         """
         lines = ["MendData Cleaning History"]
 
@@ -60,6 +116,7 @@ class AuditLog:
             for number, entry in enumerate(self._entries, start=1):
                 lines.append(
                     f"{number}. {entry['step']}\n"
+                    f"   Timestamp: {entry['timestamp']}\n"
                     f"   Reason: {entry['reason']}\n"
                     f"   Affected: {entry['affected']}"
                 )
@@ -67,15 +124,37 @@ class AuditLog:
         report = "\n".join(lines)
 
         if path is not None:
-            Path(path).write_text(report + "\n", encoding="utf-8")
+            Path(path).write_text(
+                report + "\n",
+                encoding="utf-8"
+            )
 
         return report
 
     def __len__(self):
-        """Return the number of recorded activities."""
+        """Return the number of recorded activities.
+
+        Args:
+            None
+
+        Returns:
+            int: Number of audit entries.
+
+        Raises:
+            None
+        """
         return len(self._entries)
 
     def __repr__(self):
-        """Return a short representation of the audit log."""
+        """Return a readable representation of the audit log.
+
+        Args:
+            None
+
+        Returns:
+            str: Representation of the AuditLog object.
+
+        Raises:
+            None
+        """
         return f"AuditLog(entries={len(self._entries)})"
-        
