@@ -24,9 +24,7 @@ from MendData.issue import Issue
 from MendData.session import CleaningSession
 
 
-# ----------------------------------------------------------------------
-# Helpers
-# ----------------------------------------------------------------------
+
 def make_df():
     """Numbers with two missing ages, text with one missing city, one big score."""
     return pd.DataFrame(
@@ -83,9 +81,7 @@ class MinimalFixer(BaseFixer):
         return "Do nothing."
 
 
-# ----------------------------------------------------------------------
-# BaseFixer (abstract class)
-# ----------------------------------------------------------------------
+
 def test_base_fixer_cannot_be_created_directly():
     with pytest.raises(TypeError, match="abstract"):
         BaseFixer("anything")
@@ -138,9 +134,7 @@ def test_can_fix_rejects_things_that_are_not_issues():
         MinimalFixer("x").can_fix("missing")
 
 
-# ----------------------------------------------------------------------
-# Behaviour every fixer shares (polymorphism through BaseFixer)
-# ----------------------------------------------------------------------
+
 @pytest.mark.parametrize("fixer_class", [ImputeFixer, DropFixer, ClipFixer])
 def test_every_fixer_is_a_base_fixer_with_valid_handles(fixer_class):
     fixer = fixer_class()
@@ -228,9 +222,7 @@ def test_fixers_are_exported_from_the_package():
     assert MendData.ClipFixer is ClipFixer
 
 
-# ----------------------------------------------------------------------
-# ImputeFixer
-# ----------------------------------------------------------------------
+
 def test_impute_default_strategy_is_median():
     assert ImputeFixer().strategy == "median"
     assert ImputeFixer.VALID_STRATEGIES == ("mean", "median", "mode")
@@ -304,9 +296,7 @@ def test_impute_explain_names_the_count_the_column_and_the_strategy():
     assert text.endswith(".")
 
 
-# ----------------------------------------------------------------------
-# DropFixer
-# ----------------------------------------------------------------------
+
 def test_drop_removes_rows_missing_a_value_in_the_issue_column_only():
     df = make_df()  # age is missing in rows 1 and 4, city only in row 2
     result = DropFixer().fix(df, missing("age"))
@@ -357,9 +347,7 @@ def test_drop_explain_for_each_kind():
     assert "7" in text and "duplicate" in text and text.endswith(".")
 
 
-# ----------------------------------------------------------------------
-# ClipFixer
-# ----------------------------------------------------------------------
+
 def test_clip_limits_values_to_the_bounds_the_detector_found():
     df = pd.DataFrame({"p": [1.0, 5.0, 20.0, -3.0, np.nan]})
     result = ClipFixer().fix(df, outlier("p", lower=0.0, upper=10.0))
@@ -425,9 +413,7 @@ def test_clip_explain_names_the_column_and_both_bounds():
     assert text.endswith(".")
 
 
-# ----------------------------------------------------------------------
-# The fixers inside a real CleaningSession
-# ----------------------------------------------------------------------
+
 class StubDetector:
     """Returns the issues it was given."""
 
