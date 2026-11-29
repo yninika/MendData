@@ -166,5 +166,5 @@ class TestQualityScorer(unittest.TestCase):
         self.assertIn("QualityScorer", repr(self.scorer))
 
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     unittest.main()
