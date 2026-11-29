@@ -27,21 +27,15 @@ import pandas as pd
 from . import utils
 from .issue import Issue
 
-if TYPE_CHECKING:  # pragma: no cover - only for editors and type checkers
-    from .audit import AuditLog  # noqa: F401
-    from .detectors import BaseDetector  # noqa: F401
-    from .fixers import BaseFixer  # noqa: F401
-    from .scoring import QualityScorer  # noqa: F401
+if TYPE_CHECKING:
+    from .audit import AuditLog
+    from .detectors import BaseDetector
+    from .fixers import BaseFixer
+    from .scoring import QualityScorer
 
 __all__ = ["CleaningSession"]
 
 
-# ----------------------------------------------------------------------
-# Defaults. They are imported inside these functions, not at the top of the
-# file, so this module can be imported and tested before detectors.py,
-# fixers.py, scoring.py and audit.py exist. Move the imports to the top at
-# Phase 4 if you prefer.
-# ----------------------------------------------------------------------
 def _default_detectors() -> list:
     """Build the default detectors: missing values, duplicates, outliers."""
     from .detectors import DuplicateDetector, MissingValueDetector, OutlierDetector
@@ -235,7 +229,7 @@ class CleaningSession:
             scorer = _default_scorer()
         _require_methods(scorer, ("compare",), "The scorer")
 
-        if log is None:  # never write `log or ...`: an empty log is falsy
+        if log is None:
             log = _default_log()
         _require_methods(log, ("record", "export"), "The log")
 
