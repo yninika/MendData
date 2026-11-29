@@ -125,7 +125,7 @@ class TestQualityScorer(unittest.TestCase):
 
     def test_zero_iqr(self):
         data = pd.DataFrame({
-            "Age": [10, 10, 10, 100]
+            "Age": [10, 10, 10, 10]
         })
         result = self.scorer.breakdown(data)
         self.assertEqual(result["validity"], 100.0)

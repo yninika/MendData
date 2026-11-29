@@ -75,13 +75,13 @@ class AuditLog:
         if affected < 0:
             raise ValueError("Affected cannot be negative.")
 
-        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        timestamp = datetime.now().astimezone().isoformat()
         self._entries.append(
             {
                 "timestamp": timestamp,
                 "step": step.strip(),
                 "reason": reason.strip(),
-                "affected": affected,
+                "affected": int(affected),
             }
         )
 

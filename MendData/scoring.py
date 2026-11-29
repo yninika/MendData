@@ -192,7 +192,7 @@ class QualityScorer:
 
         return round(float(total), 1)
 
-   def compare(self, before, after):
+    def compare(self, before, after):
         """Compare dataset quality before and after cleaning.
 
         Args:
