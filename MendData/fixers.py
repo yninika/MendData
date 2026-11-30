@@ -1,4 +1,24 @@
-"""Data-cleaning fixer classes for MendData."""
+"""Data-cleaning fixer classes for MendData.
+
+This module provides the fixer hierarchy used by ``CleaningSession`` to
+resolve data quality issues detected in a ``pandas.DataFrame`` without
+mutating the original data.
+
+Classes:
+    BaseFixer: Abstract base class defining the fixer contract
+        (``can_fix``, ``fix``, and ``explain``).
+    ImputeFixer: Fills missing values (``Issue.MISSING``) using ``'mean'``,
+        ``'median'``, or ``'mode'`` (falling back to ``'mode'`` for
+        non-numeric columns).
+    DropFixer: Removes rows containing missing values (``Issue.MISSING``)
+        or duplicate records (``Issue.DUPLICATE``).
+    ClipFixer: Clamps numeric values (``Issue.OUTLIER``) to detector-supplied
+        ``lower`` and ``upper`` bounds.
+
+All fixers validate inputs before transforming data, return a new
+``DataFrame`` copy on ``fix()``, and produce a single present-tense
+sentence via ``explain()`` for the audit log.
+"""
 
 from abc import ABC, abstractmethod
 from typing import Any
