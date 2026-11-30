@@ -11,7 +11,7 @@ Issues are built the way the detectors will build them (a ``column``, a
 ``count``, and the ``details`` the fixer reads). The last tests check that the
 fixers work inside a real ``CleaningSession``.
 
-Run from the repository root with:  python -m pytest
+Run from the repository root with:  python -m pytest.
 """
 
 import numpy as np
