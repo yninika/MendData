@@ -21,7 +21,7 @@ setup(
     long_description=LONG_DESCRIPTION,
     long_description_content_type="text/markdown",
     author="Group 4 (DS2C): Ferolino, Coniendo, Jusol, Obrador",
-    author_email="your-email@example.com",  # [fill in] a contact email
+    author_email="ferolino.analynica23@gmail.com",  # [fill in] a contact email
     url="https://github.com/yninika/MendData",
     license="MIT",
     packages=find_packages(exclude=("tests", "tests.*")),
