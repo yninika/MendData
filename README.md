@@ -96,133 +96,10 @@ print(QualityScorer().breakdown(df))               # completeness, uniqueness, v
 | `AuditLog` | Append-only, exportable history |
 | `CleaningSession` | Main entry point; owns the detectors, fixers, scorer and log |
 
-```mermaid
-classDiagram
-    direction TB
+  ![MendData UML class diagram](https://raw.githubusercontent.com/yninika/MendData/main/docs/UML_class_diagram.png)
 
-    class Issue {
-        +MISSING$
-        +DUPLICATE$
-        +OUTLIER$
-        +KINDS$
-        -_column
-        -_kind
-        -_count
-        -_severity
-        -_details
-        +column
-        +kind
-        +count
-        +severity
-        +details
-        +describe() str
-        +__repr__() str
-        +__str__() str
-        +__eq__(other) bool
-        +__hash__() int
-        +__lt__(other) bool
-    }
-
-    class BaseDetector {
-        <<abstract>>
-        -_min_severity
-        +min_severity
-        +detect(data)* list
-    }
-    class MissingValueDetector {
-        +detect(data) list
-    }
-    class DuplicateDetector {
-        -_subset
-        +subset
-        +detect(data) list
-    }
-    class OutlierDetector {
-        -_method
-        -_threshold
-        +method
-        +threshold
-        +detect(data) list
-    }
-
-    class BaseFixer {
-        <<abstract>>
-        +HANDLES$
-        -_strategy
-        +strategy
-        +can_fix(issue) bool
-        +fix(data, issue)* DataFrame
-        +explain(issue)* str
-    }
-    class ImputeFixer {
-        +fix(data, issue) DataFrame
-        +explain(issue) str
-    }
-    class DropFixer {
-        +fix(data, issue) DataFrame
-        +explain(issue) str
-    }
-    class ClipFixer {
-        +fix(data, issue) DataFrame
-        +explain(issue) str
-    }
-
-    class QualityScorer {
-        -_weights
-        +weights
-        +breakdown(data) dict
-        +score(data) float
-        +compare(before, after) dict
-    }
-
-    class AuditLog {
-        -_entries
-        +entries
-        +record(step, reason, affected) None
-        +export(path) str
-        +__len__() int
-    }
-
-    class CleaningSession {
-        -_data
-        -_original
-        -_history
-        -_issues
-        -_detectors
-        -_fixers
-        -_scorer
-        -_log
-        -_max_history
-        +data
-        +issues
-        +scan() list
-        +fix(issue, fixer) DataFrame
-        +fix_all(fixers) DataFrame
-        +score() dict
-        +report() str
-        +undo() DataFrame
-        +reset() DataFrame
-        +__repr__() str
-    }
-
-    BaseDetector <|-- MissingValueDetector
-    BaseDetector <|-- DuplicateDetector
-    BaseDetector <|-- OutlierDetector
-    BaseFixer <|-- ImputeFixer
-    BaseFixer <|-- DropFixer
-    BaseFixer <|-- ClipFixer
-
-    CleaningSession "1" *-- "1..*" BaseDetector : scans with
-    CleaningSession "1" *-- "1..*" BaseFixer : fixes with
-    CleaningSession "1" *-- "1" QualityScorer : scores with
-    CleaningSession "1" *-- "1" AuditLog : records to
-    CleaningSession "1" o-- "0..*" Issue : holds
-    BaseDetector ..> Issue : creates
-    BaseFixer ..> Issue : resolves
-```
-
-The UML class diagram is in [`docs/UML_class_diagram.mmd`](docs/UML_class_diagram.mmd)
-(Mermaid). A full walkthrough is in [`demo.ipynb`](demo.ipynb).
+The [Mermaid source](https://github.com/yninika/MendData/blob/main/docs/UML_class_diagram.mmd)
+is also available. A full walkthrough is in [`demo.ipynb`](demo.ipynb).
 
 ## Project layout
 
@@ -255,8 +132,4 @@ pytest
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
-classDiagram
-    direction TB
-
-    
 

@@ -6,7 +6,7 @@ from setuptools import find_packages, setup
 
 # Keep the version in sync with MendData/__init__.py. TestPyPI and PyPI reject
 # re-uploads of the same version, so bump it before every new upload.
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 README = Path(__file__).parent / "README.md"
 LONG_DESCRIPTION = README.read_text(encoding="utf-8") if README.exists() else ""
