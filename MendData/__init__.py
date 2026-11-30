@@ -50,7 +50,7 @@ from typing import TYPE_CHECKING
 # Package metadata. Keep __version__ and __license__ in sync with setup.py
 # and the LICENSE file. TestPyPI/PyPI reject re-uploads of the same version,
 # so bump __version__ before every new upload.
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __author__ = (
     "Group 4 (DS2C): Ana Lynica B. Ferolino, Angeline B. Coniendo, "
     "Joner D. Jusol, Janel P. Obrador"

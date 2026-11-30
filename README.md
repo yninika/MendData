@@ -96,7 +96,7 @@ print(QualityScorer().breakdown(df))               # completeness, uniqueness, v
 | `AuditLog` | Append-only, exportable history |
 | `CleaningSession` | Main entry point; owns the detectors, fixers, scorer and log |
 
-  ![MendData UML class diagram](https://raw.githubusercontent.com/yninika/MendData/main/docs/UML_class_diagram.png)
+![MendData UML class diagram](https://raw.githubusercontent.com/yninika/MendData/main/docs/UML_class_diagram.png)
 
 The [Mermaid source](https://github.com/yninika/MendData/blob/main/docs/UML_class_diagram.mmd)
 is also available. A full walkthrough is in [`demo.ipynb`](demo.ipynb).
