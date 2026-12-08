@@ -1,9 +1,15 @@
-# MendData
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/menddata-logo-dark.svg">
+    <img src="assets/menddata-logo.svg" alt="MendData" width="420">
+  </picture>
+</p>
 
-A beginner-friendly **data cleaning library for pandas**. MendData follows one
-simple order of work:
+---
 
-1. **Scan** the data for problems (missing values, duplicate rows, outliers).
+A beginner-friendly **data cleaning library for pandas**. MendData follows one simple order of work:
+
+   1. Scan** the data for problems (missing values, duplicate rows, outliers).
 2. **Fix** each problem with a strategy you choose.
 3. **Score** the data quality before and after cleaning.
 4. **Explain** every change in plain English.
@@ -95,7 +101,7 @@ print(QualityScorer().breakdown(df))               # completeness, uniqueness, v
 | `AuditLog` | Append-only, exportable history |
 | `CleaningSession` | Main entry point; owns the detectors, fixers, scorer and log |
 
-![MendData UML class diagram](https://raw.githubusercontent.com/yninika/MendData/main/docs/UML_class_diagram.png)
+  ![MendData UML class diagram](https://raw.githubusercontent.com/yninika/MendData/main/docs/UML_class_diagram.png)
 
 The [Mermaid source](https://github.com/yninika/MendData/blob/main/docs/UML_class_diagram.mmd)
 is also available. A full walkthrough is in [`demo.ipynb`](demo.ipynb).
