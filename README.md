@@ -9,7 +9,7 @@
 
 A beginner-friendly **data cleaning library for pandas**. MendData follows one simple order of work:
 
-   1. Scan** the data for problems (missing values, duplicate rows, outliers).
+   1. **Scan** the data for problems (missing values, duplicate rows, outliers).
 2. **Fix** each problem with a strategy you choose.
 3. **Score** the data quality before and after cleaning.
 4. **Explain** every change in plain English.
