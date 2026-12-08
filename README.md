@@ -20,7 +20,6 @@ fixers resolve them, and `Issue` is the shared contract between the two.
 pip install menddata
 ```
 
-Until the package is published, install it from the repository:
 
 ```bash
 git clone https://github.com/yninika/MendData.git
