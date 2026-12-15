@@ -47,9 +47,6 @@ CleaningSession
 import importlib
 from typing import TYPE_CHECKING
 
-# Package metadata. Keep __version__ and __license__ in sync with setup.py
-# and the LICENSE file. TestPyPI/PyPI reject re-uploads of the same version,
-# so bump __version__ before every new upload.
 __version__ = "0.1.1"
 __author__ = (
     "Group 4 (DS2C): Ana Lynica B. Ferolino, Angeline B. Coniendo, "
@@ -58,9 +55,7 @@ __author__ = (
 __license__ = "MIT"
 __url__ = "https://github.com/yninika/MendData"
 
-# Every public name and the submodule that defines it. This is the single
-# source of truth: to export a new class, add it here (and to the
-# TYPE_CHECKING block below so editors can see it).
+
 _EXPORTS = {
     # Data model
     "Issue": "issue",
@@ -83,8 +78,7 @@ _EXPORTS = {
 
 __all__ = ["__version__"] + list(_EXPORTS)
 
-# Never executed at runtime. It only lets editors, type checkers and
-# documentation tools see where each public name comes from.
+
 if TYPE_CHECKING:  # pragma: no cover
     from .issue import Issue  # noqa: F401
     from .detectors import (  # noqa: F401
